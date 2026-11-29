@@ -30,7 +30,12 @@ SCENES = [
     ("end", "Kamu pernah lihat kantong semar? Cerita di komentar, dan [subscribe] Kok Bisa Kaltim!"),
 ]
 TITLE_CARD = ("KOK BISA TANAMAN", "MAKAN SERANGGA?")
-VOICE_SPANS = None  # diisi setelah narasi MP3 diterima
+# Waktu bicara tiap kalimat (detik) pada narasi ElevenLabs "Bagas" (narasi_bagas.mp3),
+# diukur dari jeda/hening di file audio (ffmpeg silencedetect).
+VOICE_SPANS = [
+    (0.00, 1.71), (2.12, 8.04), (8.43, 11.47), (11.84, 15.60), (15.97, 20.04),
+    (20.42, 24.10), (24.51, 28.74), (29.13, 33.84), (34.27, 37.42), (37.80, 42.36),
+]
 
 P_GREEN = hexc("#7fb236")
 P_GREEN_D = hexc("#4f7a1e")
