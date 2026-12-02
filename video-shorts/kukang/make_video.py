@@ -28,7 +28,12 @@ SCENES = [
     ("end", "[Subscribe] untuk tebakan berikutnya!"),
 ]
 TITLE_CARD = ("MITOS ATAU FAKTA?", "PRIMATA BERBISA!")
-VOICE_SPANS = None  # diisi setelah narasi MP3 diterima
+# Waktu bicara tiap kalimat (detik) pada narasi ElevenLabs "Bagas" (narasi_bagas.mp3),
+# diukur dari jeda/hening di file audio (ffmpeg silencedetect).
+VOICE_SPANS = [
+    (0.00, 3.76), (4.13, 5.21), (5.84, 9.92), (10.36, 15.41), (15.71, 18.03),
+    (18.31, 22.47), (22.88, 24.71),
+]
 
 FUR = hexc("#c89a62")
 FUR_D = hexc("#8a5f34")
