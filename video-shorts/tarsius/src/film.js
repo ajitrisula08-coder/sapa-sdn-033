@@ -84,7 +84,7 @@ function buildLabels() {
     },
   });
   EVX.push({ t: TL.title, type: 'write', d: 1.0, at: () => [400, 0] }, { t: TL.title + 1.0, type: 'line', d: 0.3, at: () => [500, 0] });
-  addTag({ id: 'sub', en: 'SUBSCRIBE', at: () => [300, 450], t0: TL.sub, t1: TL.ring + 0.2, size: 48, seed: 101 });
+  addTag({ id: 'sub', en: 'SUBSCRIBE', at: () => [300, 450], t0: TL.sub, t1: END + 1, size: 48, seed: 101 });
 }
 
 function drawRing(ir) {

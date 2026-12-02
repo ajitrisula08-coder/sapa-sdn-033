@@ -21,7 +21,7 @@ function setTimeline(ls, end) {
     out: [LS[3] - 0.45, LS[3] + 0.35],
     turn: [LS[3] + 0.75, LS[4] - 0.35],
     bug: LS[4] + 0.05, lunge: LS[4] + 0.58 * (LS[5] - LS[4]),
-    s6: LS[5], title: LS[5] + 0.35, sub: LS[5] + 1.6, ring: END - 1.55, open: END - 0.9,
+    s6: LS[5], title: LS[5] + 0.35, sub: LS[5] + 0.9, ring: END - 1.55, open: END - 0.9,
   });
 }
 setTimeline(LS, END);

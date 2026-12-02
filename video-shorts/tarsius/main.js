@@ -251,7 +251,7 @@ function setTimeline(ls, end) {
     out: [LS[3] - 0.45, LS[3] + 0.35],
     turn: [LS[3] + 0.75, LS[4] - 0.35],
     bug: LS[4] + 0.05, lunge: LS[4] + 0.58 * (LS[5] - LS[4]),
-    s6: LS[5], title: LS[5] + 0.35, sub: LS[5] + 1.6, ring: END - 1.55, open: END - 0.9,
+    s6: LS[5], title: LS[5] + 0.35, sub: LS[5] + 0.9, ring: END - 1.55, open: END - 0.9,
   });
 }
 setTimeline(LS, END);
@@ -705,7 +705,7 @@ function buildLabels() {
     },
   });
   EVX.push({ t: TL.title, type: 'write', d: 1.0, at: () => [400, 0] }, { t: TL.title + 1.0, type: 'line', d: 0.3, at: () => [500, 0] });
-  addTag({ id: 'sub', en: 'SUBSCRIBE', at: () => [300, 450], t0: TL.sub, t1: TL.ring + 0.2, size: 48, seed: 101 });
+  addTag({ id: 'sub', en: 'SUBSCRIBE', at: () => [300, 450], t0: TL.sub, t1: END + 1, size: 48, seed: 101 });
 }
 
 function drawRing(ir) {
