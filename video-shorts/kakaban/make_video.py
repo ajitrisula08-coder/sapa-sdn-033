@@ -30,7 +30,12 @@ SCENES = [
     ("end", "Mau berenang bareng ubur-ubur? Tulis di komentar, dan [subscribe] Kok Bisa Kaltim!"),
 ]
 TITLE_CARD = ("KOK BISA UBUR-UBUR", "NGGAK MENYENGAT?")
-VOICE_SPANS = None  # diisi setelah narasi MP3 diterima
+# Waktu bicara tiap kalimat (detik) pada narasi ElevenLabs "Bagas" (narasi_bagas.mp3),
+# diukur dari jeda/hening di file audio (ffmpeg silencedetect).
+VOICE_SPANS = [
+    (0.00, 2.94), (3.29, 9.01), (9.48, 14.44), (14.84, 19.53), (19.95, 22.38),
+    (22.75, 26.67), (27.07, 32.10), (32.47, 35.90), (36.21, 40.60), (40.96, 45.28),
+]
 
 LAKE_TOP = hexc("#3fa89a")
 LAKE_BOT = hexc("#0d3a40")
