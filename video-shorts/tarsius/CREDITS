@@ -1,0 +1,13 @@
+Kok Bisa? #13 — Tarsius · Kok Bisa? Kaltim (@kokbisakaltim)
+
+Gaya: Colored-Pencil Science Illustration, dari pustaka Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar).
+  Mesin gambar pensil (main.js: G-buffer, hatching berlapis, goresan terjangkar, tulisan per kerangka huruf, kaca pembesar),
+  mix.py dan tools/skeleton.py diadaptasi dari kode demo Lemo-Opuscar — MIT License.
+  Film ini (cerita, dunia, shot, timeline) milik channel; tidak memakai panduan gaya selain sebagai acuan cara kerja.
+
+Font: LXGW WenKai v1.245.1 (huruf Latin dari Klee One) — SIL Open Font License 1.1 (fonts/OFL-lxgwwenkai.txt), subset di fonts/.
+Musik: dikomposisi untuk film ini, dimainkan dengan sampel instrumen gratis lewat sampler Lemo-Opuscar (daftar dan lisensi: out/instruments.txt;
+  pustaka VSCO 2 CE, VCSL, FreePats — CC0 / CC BY sesuai masing-masing).
+Efek suara: disintesis prosedural (core/audio/sfx.py, MIT).
+Narasi: suara "Bagas", ElevenLabs (dibuat pemilik channel). Paket Free ElevenLabs tidak untuk penggunaan komersial.
+Render: three.js (MIT), Chromium headless, FFmpeg.
