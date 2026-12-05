@@ -97,7 +97,8 @@ const ringStart = k => [.04, .18, .33, .48, .62][k];
     const x0 = cx - PITCH / 2 + ROAD / 2, x1 = cx + PITCH / 2 - ROAD / 2, z0 = cz - PITCH / 2 + ROAD / 2, z1 = cz + PITCH / 2 - ROAD / 2;
     const k = ring(cx, cz), t0 = ringStart(k) + R() * .1;
     const corridor = (Math.abs(i) % 3 === 2 || Math.abs(j) % 3 === 2) && !(i === 0 && j === 0) && Math.abs(i) + Math.abs(j) > 1;
-    const b = { i, j, cx, cz, x0, x1, z0, z1, k, t0, corridor, field: i === 0 && j === 0 };
+    const b = { i, j, cx, cz, x0, x1, z0, z1, k, t0, corridor, field: i === 0 && j === 0,
+      special: i === 0 && j === 1 ? 'plaza' : i === 0 && j === -1 ? 'palace' : i === 1 && j === -1 ? 'istana' : (Math.abs(i) === 1 && (j === 0 || j === 1)) ? 'tower' : null };
     CITY.blocks.push(b);
     if (corridor) continue;
     plain.BT = [t0, .04, CY];
@@ -108,6 +109,16 @@ const ringStart = k => [.04, .18, .33, .48, .62][k];
     }
     // 1–4 buildings per block: low to mid-rise civic blocks in pale stone, white and soft colours
     const FAC = ['#efe9df', '#e6dccb', '#d9d2c4', '#f2efe8', '#cfd8d6', '#e4d3b8', '#c9d6df'];
+    if (b.special === 'palace' || b.special === 'istana' || b.special === 'plaza') continue;   // built below as their own shapes
+    if (b.special === 'tower') {   // ministry towers: tall, identical, white with vertical fins, flanking the field
+      for (const [qa, qb] of [[0, .45], [.55, 1]]) {
+        const bx0 = x0 + 4 + (x1 - x0 - 8) * qa, bx1 = x0 + 4 + (x1 - x0 - 8) * qb, h = CY + CURB + 14 * 3.6, tb = t0 + .06;
+        bld.BT = [tb, .12, CY + CURB];
+        bld.box(bx0, bx1, CY + CURB, h, z0 + 6, z1 - 6, '#eef0ee', '#b9bcb8', { facade: true, wp: [1.4, 3.6, 1000 + R() * 97] });
+        plain.BT = [tb + .12, .02, h]; plain.box(bx0 + 1, bx1 - 1, h, h + 2.2, z0 + 8, z1 - 8, '#d9dcd8', '#c9ccc8');
+      }
+      continue;
+    }
     const n = 1 + Math.floor(R() * 3), w = x1 - x0 - 6, d = z1 - z0 - 6;
     for (let q = 0; q < n; q++) {
       const split = n === 1 ? [0, 1] : [q / n, (q + 1) / n];
@@ -132,14 +143,39 @@ const ringStart = k => [.04, .18, .33, .48, .62][k];
   for (let k = 0; k < 96; k++) { const a0 = k / 96 * Math.PI * 2, a1 = (k + 1) / 96 * Math.PI * 2, r0 = 194, r1 = 206; plain.quad([Math.cos(a1) * r1, CY + .04, Math.sin(a1) * r1], [Math.cos(a0) * r1, CY + .04, Math.sin(a0) * r1], [Math.cos(a0) * r0, CY + .04, Math.sin(a0) * r0], [Math.cos(a1) * r0, CY + .04, Math.sin(a1) * r0], [0, 1, 0], '#3f6fa8'); }   // the bus loop, painted blue
   for (const g of [plain, bld, green]) { const m = new THREE.Mesh(g.build(), MAT); m.castShadow = true; m.receiveShadow = true; scene.add(m); }
 }
-// the flag: a pole on the field's north edge and a red–white flag that rises during the ceremony
-const FLAG = { x: 0, z: -18, h: 17 };
+// the winged palace (a simplified impression, not a replica): a fan of tilted metal blades spread like wings on a podium,
+// north of the field; and a long white palace with a colonnade beside it. Both rise with their ring (scale.y follows U.grow).
+const LANDMARK = [];
 {
-  const p = new THREE.Mesh(new THREE.CylinderGeometry(.18, .22, FLAG.h, 8).translate(FLAG.x, CY + FLAG.h / 2, FLAG.z), new THREE.MeshStandardMaterial({ color: '#e8e8e8', roughness: .4, metalness: .6 }));
+  const metal = new THREE.MeshStandardMaterial({ color: '#6f7c6c', roughness: .42, metalness: .55 });
+  const stone = new THREE.MeshStandardMaterial({ color: '#d8d4ca', roughness: .8 });
+  const white = new THREE.MeshStandardMaterial({ color: '#f2f1ec', roughness: .7 });
+  const pal = new THREE.Group(); pal.position.set(0, CY + CURB, -66);
+  const pod = new THREE.Mesh(new THREE.BoxGeometry(64, 5, 30).translate(0, 2.5, 0), stone); pal.add(pod);
+  for (const sx of [-1, 1]) for (let i = 0; i < 15; i++) {
+    const h = 46 - i * 2.2, tilt = sx * (.06 + i * .055);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(1.1, h, 7).translate(0, h / 2, 0), metal);
+    blade.position.set(sx * (2.2 + i * 2.15), 5, -2 - i * .35); blade.rotation.z = -tilt; blade.rotation.y = sx * .12;
+    pal.add(blade);
+  }
+  const core = new THREE.Mesh(new THREE.BoxGeometry(5, 52, 6).translate(0, 26 + 5, -2), metal); pal.add(core);
+  const ist = new THREE.Group(); ist.position.set(64, CY + CURB, -64);
+  ist.add(new THREE.Mesh(new THREE.BoxGeometry(46, 3, 30).translate(0, 1.5, 0), stone));
+  ist.add(new THREE.Mesh(new THREE.BoxGeometry(40, 9, 22).translate(0, 3 + 4.5, -2), white));
+  ist.add(new THREE.Mesh(new THREE.BoxGeometry(44, 1.2, 26).translate(0, 12.6, -1), white));
+  for (let c = 0; c < 11; c++) ist.add(new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 9, 8).translate(-20 + c * 4, 3 + 4.5, 11), white));
+  for (const g of [pal, ist]) { g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); scene.add(g); }
+  LANDMARK.push({ g: pal, t0: ringStart(0) + .05, d: .16 }, { g: ist, t0: ringStart(0) + .08, d: .1 });
+}
+
+// the flag: a pole on the field's north edge and a red–white flag that rises during the ceremony
+const FLAG = { x: 0, z: -18, h: 26 };
+{
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(.3, .38, FLAG.h, 8).translate(FLAG.x, CY + FLAG.h / 2, FLAG.z), new THREE.MeshStandardMaterial({ color: '#e8e8e8', roughness: .4, metalness: .6 }));
   p.castShadow = true; scene.add(p);
   const c = document.createElement('canvas'); c.width = 64; c.height = 42; const x = c.getContext('2d'); x.fillStyle = '#d7262e'; x.fillRect(0, 0, 64, 21); x.fillStyle = '#f6f6f2'; x.fillRect(0, 21, 64, 21);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  FLAG.mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.8, 8, 1).translate(2.1, 0, 0), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: .7 }));
+  FLAG.mesh = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 5, 8, 1).translate(3.75, 0, 0), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: .7 }));
   FLAG.mesh.castShadow = true; scene.add(FLAG.mesh);
 }
 
@@ -255,10 +291,10 @@ function ceremony(t) {
   const on = t >= L(10) - 1.5 && t < L(12); if (!on) { FLAG.mesh.visible = false; return; }
   FLAG.mesh.visible = true;
   const k = ss(seg(t, L(10) + .3, LEND(10) + .2));
-  FLAG.mesh.position.set(FLAG.x + .2, CY + 2.2 + (FLAG.h - 3.2) * k, FLAG.z);
+  FLAG.mesh.position.set(FLAG.x + .25, CY + 3 + (FLAG.h - 5.5) * k, FLAG.z);
   const pa = FLAG.mesh.geometry.attributes.position; FLAG.mesh.geometry.userData.base ??= pa.array.slice();
   const B = FLAG.mesh.geometry.userData.base;
-  for (let i = 0; i < pa.count; i++) { const x = B[i * 3]; pa.setZ(i, Math.sin(x * 1.4 - t * 6) * .25 * x / 4.2); }
+  for (let i = 0; i < pa.count; i++) { const x = B[i * 3]; pa.setZ(i, Math.sin(x * .8 - t * 6) * .45 * x / 7.5); }
   pa.needsUpdate = true;
   const UNI = [new THREE.Color('#f4f4f0'), new THREE.Color('#2a2d33'), new THREE.Color('#d7262e'), new THREE.Color('#c9c2b4')];
   for (let r = 0; r < 10; r++) for (let c = 0; c < 22; c++) {
@@ -324,11 +360,11 @@ function cam(t) {
     shot = 'S10'; look = V(0, CY, 0); pos = orbit(look, lerp(1100, 1250, u(9)), 64, 12); band = BAND(.5, .12, 26, .6);
   } else if (t < L(11) - .2) {                      // S11: the speed drop — dive to the field, the band narrows on the flag
     shot = 'S11'; const k = eio(seg(t, L(10) - .6, L(10) + .9));
-    look = V(0, CY + 4, -6); const h = Math.exp(lerp(Math.log(1250), Math.log(120), k)); pos = orbit(look, h, lerp(64, 38, k), 12);
+    look = V(0, CY - 6, -10); const h = Math.exp(lerp(Math.log(1250), Math.log(330), k)); pos = orbit(look, h, lerp(64, 30, k), 6);
     band = BAND(.5, lerp(.12, .045, k), 30, lerp(.6, .45, k)); band.follow = V(FLAG.x, CY + 8, FLAG.z);
   } else if (t < L(12)) {                           // S12: rise until the city is a small clearing in the forest
-    shot = 'S12'; const k = eio(u(11)); look = V(0, CY, 0); const h = Math.exp(lerp(Math.log(120), Math.log(2300), k));
-    pos = orbit(look, h, lerp(38, 62, k), 12 + 20 * k); band = BAND(.5, lerp(.045, .1, k), 30, .65);
+    shot = 'S12'; const k = eio(u(11)); look = V(0, CY, 0); const h = Math.exp(lerp(Math.log(330), Math.log(2300), k));
+    pos = orbit(look, h, lerp(30, 62, k), 6 + 26 * k); band = BAND(.5, lerp(.045, .1, k), 30, .65);
   } else {                                          // S13: hold, slow slide
     shot = 'S13'; look = V(0, CY, 0); pos = orbit(look, 2300, 62, lerp(32, 38, u(12))); band = BAND(.5, .1, 28, .65);
   }
@@ -362,7 +398,7 @@ const INFO = [
   [7, ['KOTA DI DALAM HUTAN'], GREEN, 300, 56],
   [8, ['TARGET 80%', 'BUS · SEPEDA · JALAN KAKI'], BLUE, 300, 50],
   [9, ['5 TAHAP', 'SAMPAI 2045'], GREEN, 300, 60],
-  [10, ['17 AGUSTUS 2024', 'UPACARA PERTAMA DI IKN'], '#9b1c22', 300, 50],
+  [10, ['17 AGUSTUS 2024', 'UPACARA PERTAMA DI IKN'], '#9b1c22', 260, 40],
   [11, ['KRITIK', 'BIAYA · HUTAN · SATWA'], '#6b4a1e', 300, 54],
   [12, ['IKN BAKAL RAMAI?', 'SUBSCRIBE KOK BISA? KALTIM'], GREEN, 300, 48],
 ];
@@ -415,6 +451,7 @@ function render(t) {
   const tq = lapse(t) > 1.5 ? stepT(t) : t;
   const grow = QS.has('grow') ? +QS.get('grow') : growAt(t < L(10) ? tq : t);
   U.grow.value = grow;
+  for (const Lm of LANDMARK) { const k = clamp((grow - Lm.t0) / Lm.d); Lm.g.visible = k > 0; Lm.g.scale.y = Math.max(k, .001); }
   const C = cam(t);
   // the coastal flood rises through the Jakarta shot
   JK.water.position.y = lerp(-.7, 1.3, ss(seg(tq, L(2) + .6, L(3))));
