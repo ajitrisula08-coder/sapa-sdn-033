@@ -20,3 +20,37 @@ Menurut kamu, IKN bakal ramai? Tulis di komentar, dan subscribe Kok Bisa Kaltim!
 - Topik ini sensitif secara politik: naskah hanya memuat fakta bersumber dan alasan yang disebut sebagai alasan/kajian pemerintah, ditambah kritik yang tercatat, tanpa opini.
 - Status IKN berubah-ubah (rencana "ibu kota politik 2028", anggaran, dll.); naskah sengaja tidak menyebut status terkini yang bisa cepat usang.
 - Visual: kota miniatur bergaya umum, bukan tiruan gedung nyata (tanpa landmark, logo, atau lambang negara).
+
+## Upload YouTube
+
+**Judul:** Kok Bisa Ibu Kota Baru Dibangun di Tengah Hutan? 🌳 #shorts
+
+**Deskripsi:**
+Kok bisa ibu kota baru Indonesia dibangun di tengah hutan Kalimantan Timur? 🌳🏙️
+
+Jakarta makin padat, sering banjir, dan sebagian tanahnya terus turun. Pemerintah lalu memilih lokasi baru di Penajam Paser Utara dan Kutai Kartanegara, dekat Balikpapan: di tengah Indonesia dan, menurut kajian pemerintah, relatif aman dari gempa, tsunami, dan gunung berapi.
+
+📌 Fakta singkat:
+• Luas kawasan ±2.560 km², hampir 4× luas Jakarta (±664 km²)
+• Dirancang sebagai "kota hutan"
+• Target 80% perjalanan pakai transportasi umum, sepeda, atau jalan kaki
+• Dibangun bertahap dalam 5 tahap sampai 2045
+• 17 Agustus 2024: upacara kemerdekaan pertama digelar di IKN
+• Proyek ini juga menuai kritik soal biaya serta dampaknya pada hutan dan satwa
+
+Visual: animasi miniatur bergaya umum, bukan tiruan gedung asli.
+
+Menurut kamu, IKN bakal ramai? Tulis di komentar! 👇
+
+📚 Sumber:
+- UU No. 3 Tahun 2022 tentang Ibu Kota Negara
+- Otorita Ibu Kota Nusantara (ikn.go.id)
+- Wikipedia: "Ibu Kota Nusantara", "Nusantara (city)", "Jakarta"
+- Pemberitaan Antara & Kompas, 17 Agustus 2024
+
+🔔 Subscribe biar nggak ketinggalan fakta unik Kalimantan:
+https://www.youtube.com/@kokbisakaltim?sub_confirmation=1
+
+#shorts #kokbisa #ikn #ibukotanusantara #kalimantantimur #kaltim #kalimantan #faktaunik #edukasi #penajampaserutara
+
+**Sampul:** pilih frame paling awal (papan "IBU KOTA DI TENGAH HUTAN?").
