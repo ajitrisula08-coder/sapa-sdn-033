@@ -425,7 +425,7 @@ function hud(t, tq, shot) {
   // the phase numbers over the rings
   if (t >= L(9) && t < L(10) - .3) for (let k = 0; k < 5; k++) {
     const a = seg(t, L(9) + .4 + k * .45, L(9) + .6 + k * .45) * (1 - seg(t, L(10) - .6, L(10) - .3)); if (a <= 0) continue;
-    const r = [55, 140, 200, 257, 310][k], p = V(-r * .56, CY + 30, -r * .34).project(camera), sx = (p.x + 1) / 2 * W, sy = (1 - p.y) / 2 * H;
+    const r = [55, 140, 200, 257, 310][k], p = V(-r * .44, CY + 30, -r * .26).project(camera), sx = (p.x + 1) / 2 * W, sy = (1 - p.y) / 2 * H;
     g.save(); g.globalAlpha = a; g.fillStyle = '#fff'; g.beginPath(); g.arc(sx, sy, 30, 0, 7); g.fill(); g.fillStyle = '#1b1f24'; g.font = '800 36px Overpass'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(k + 1), sx, sy + 2); g.restore();
   }
   // the Jakarta comparison label on the outline shot
