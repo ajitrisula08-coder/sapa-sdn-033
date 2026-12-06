@@ -1,0 +1,36 @@
+# Penjaga database Masjid Darussalam
+# Supabase paket gratis menjeda database yang tidak dipakai ±7 hari.
+# Workflow ini "menyapa" database sekali sehari agar tetap aktif.
+# Kunci yang dipakai adalah kunci PUBLIK (publishable), aman berada di sini.
+name: Jaga database Masjid Darussalam
+
+on:
+  schedule:
+    - cron: '17 23 * * *'   # setiap hari 07:17 WITA
+  workflow_dispatch: {}      # bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: read
+
+jobs:
+  sapa-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sapa database (jam server)
+        env:
+          SUPABASE_URL: https://ofcfezdaczeozifnwxlc.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_798ARcK_kX3RgpYJ5cjzBg_mhtHiRr4
+        run: |
+          set -e
+          for i in 1 2 3; do
+            code=$(curl -s -o resp.txt -w '%{http_code}' -X POST \
+              "$SUPABASE_URL/rest/v1/rpc/server_now" \
+              -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+              -H "Content-Type: application/json" -d '{}')
+            echo "Percobaan $i: HTTP $code — $(cat resp.txt)"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "::warning::Database tidak menjawab. Mungkin sedang dijeda — buka Supabase Dashboard lalu klik Restore project."
+          exit 1
