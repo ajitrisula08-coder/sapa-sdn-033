@@ -1,4 +1,4 @@
-# Kok Bisa? #16 – Pak Latif dan mangrove Delta Mahakam (draf, menunggu persetujuan)
+# Kok Bisa? #16 – Pak Latif dan mangrove Delta Mahakam (naskah disetujui, gaya 3D ilustrasi)
 
 Format baru (belajar dari video "Kisah Sadiman"): tokoh + konflik + kejutan + penampang + label sumber + akhir menyambung ke awal.
 Pak Latif = tokoh ilustrasi (fiksi); di layar ada label kecil "tokoh ilustrasi, fakta nyata".
