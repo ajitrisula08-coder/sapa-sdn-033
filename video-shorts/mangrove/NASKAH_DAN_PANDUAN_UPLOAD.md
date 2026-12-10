@@ -34,3 +34,38 @@ Jadi, kok bisa pohon menyelamatkan tambak? Karena akarnya bekerja tanpa henti. P
 - Mongabay Indonesia (2026), "Upaya para petambak pulihkan mangrove Delta Mahakam"; (2022) "Restorasi mangrove, upaya nelayan tambak menghijaukan Delta Mahakam"
 - kaltimkece.id, "Mengenal silvofishery…"
 - Springer, Sexual Plant Reproduction (2009) tentang embrio Rhizophora; NYBG glossary "viviparous"
+
+## Upload YouTube
+
+**Judul:** Kok Bisa Pohon Menyelamatkan Tambak Udang? 🌿🦐 #shorts
+
+**Deskripsi:**
+Kok bisa pohon menyelamatkan tambak udang? 🌿🦐
+
+Kenalan dengan Pak Latif (tokoh ilustrasi), petambak di Delta Mahakam, Kalimantan Timur. Dulu delta ini hampir seluruhnya hutan mangrove. Sejak 1980-an, mangrove ditebang dan diganti tambak, dan menurut pengamatan satelit sekitar 55% hilang sampai 2020. Tanpa mangrove, pantai dan tanggul tambak lebih mudah terkikis ombak.
+
+📌 Rahasianya ada di akar:
+• Akar mangrove seperti jaring: arus melambat, lumpur mengendap, ombak teredam
+• Di sela akarnya, anak ikan, udang, dan kepiting berlindung
+• Bijinya sudah mulai tumbuh saat masih menggantung di pohon induk
+• Indonesia punya mangrove terluas di dunia, ±3,4 juta hektare
+• Kini para petambak Delta Mahakam mulai menanam mangrove lagi
+
+Pak Latif adalah tokoh ilustrasi; faktanya nyata dan bersumber.
+
+Pernah lihat hutan mangrove? Tulis di komentar! 👇
+
+📚 Sumber:
+- NASA Earth Observatory (2022), deforestasi mangrove Delta Mahakam 1989–2020
+- CNN Indonesia (2022), "Menengok Deforestasi Mangrove di Delta Mahakam"
+- Wilson Center, "Tipping point: mangrove restoration and shrimp farming in Indonesia"
+- Mongabay Indonesia (2022 & 2026), restorasi mangrove oleh petambak Delta Mahakam
+- FAO, Global Forest Resources Assessment 2025
+- Wikipedia: "Mangrove forest", "Rhizophora"
+
+🔔 Subscribe biar nggak ketinggalan fakta unik Kalimantan:
+https://www.youtube.com/@kokbisakaltim?sub_confirmation=1
+
+#shorts #kokbisa #mangrove #deltamahakam #tambakudang #kalimantantimur #kaltim #kalimantan #lingkungan #faktaunik
+
+**Sampul:** frame pertama (tambak dikelilingi mangrove + pertanyaan di atas).
