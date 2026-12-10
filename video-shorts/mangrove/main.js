@@ -153,6 +153,7 @@ const MAXT = 60000;
 const woodI = new THREE.InstancedMesh(MG.wood, new THREE.MeshStandardMaterial({ color: '#6e4b38', roughness: .85 }), MAXT);
 const crownI = new THREE.InstancedMesh(MG.crown, new THREE.MeshStandardMaterial({ roughness: .9, flatShading: true }), MAXT);
 for (const o of [woodI, crownI]) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; scene.add(o); }
+const lowI = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.3, 0).scale(1, .75, 1).translate(0, 4.7, 0), new THREE.MeshStandardMaterial({ roughness: .9, flatShading: true }), MAXT); lowI.castShadow = true; lowI.receiveShadow = true; lowI.frustumCulled = false; scene.add(lowI);
 const GC = ['#2d6a33', '#3b7c37', '#2a5e2f', '#4a8a3c', '#356f3e', '#2f7346'].map(c => new THREE.Color(c));
 // the forest: on all land except the channels; a tree inside (or just seaward of) a converted cell is cut when that cell is dug
 const FOREST = [];
@@ -184,10 +185,10 @@ const BELT = [];
 const m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), sv = V(1, 1, 1), pv = V(0, 0, 0), YA = V(0, 1, 0);
 const EXTRA = [];   // trees placed in the cutaway / seed scenes
 function treesUpdate(t, C) {
-  let n = 0; const cv = conv(t), bl = beltLatif(t), bo = beltOthers(t), pk = plantK(t), win = C.win;
+  let n = 0, nl = 0; const far = C.pos.y > 160; const cv = conv(t), bl = beltLatif(t), bo = beltOthers(t), pk = plantK(t), win = C.win;
   const put = (T, s) => { qq.setFromAxisAngle(YA, T.r); sv.setScalar(s); pv.set(T.x, T.y, T.z); m4.compose(pv, qq, sv); woodI.setMatrixAt(n, m4); crownI.setMatrixAt(n, m4); crownI.setColorAt(n, GC[Math.floor(T.c * GC.length)]); n++; };
   if (C.world === 'delta') {
-    for (const T of FOREST) { if (cv > T.cut && T.cut < 9) continue; if (Math.abs(T.x - C.look.x) > win || Math.abs(T.z - C.look.z) > win) continue; if (n >= MAXT - 400) break; put(T, T.s); }
+    for (const T of FOREST) { if (cv > T.cut && T.cut < 9) continue; if (Math.abs(T.x - C.look.x) > win || Math.abs(T.z - C.look.z) > win) continue; if (n >= MAXT - 400) break; if (far) { qq.setFromAxisAngle(YA, T.r); sv.setScalar(T.s); pv.set(T.x, T.y, T.z); m4.compose(pv, qq, sv); lowI.setMatrixAt(nl, m4); lowI.setColorAt(nl, GC[Math.floor(T.c * GC.length)]); nl++; } else put(T, T.s); }
     for (const T of BELT) {
       let g = T.latif ? bl : bo; if (g <= 0) continue;
       if (T.latif && t >= L(5) && t < L(11) && T.k > pk) continue;
@@ -195,6 +196,7 @@ function treesUpdate(t, C) {
     }
   }
   for (const T of EXTRA) if (T.world === C.world) put(T, T.s);
+  lowI.count = nl; lowI.instanceMatrix.needsUpdate = true; if (lowI.instanceColor) lowI.instanceColor.needsUpdate = true;
   woodI.count = crownI.count = n; woodI.instanceMatrix.needsUpdate = crownI.instanceMatrix.needsUpdate = true; if (crownI.instanceColor) crownI.instanceColor.needsUpdate = true;
 }
 
