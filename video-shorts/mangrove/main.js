@@ -466,7 +466,7 @@ function hud(t, C) {
     { const [x, y] = P(-7, 2.0, -.5); pill(x, y - 150, 'arus deras', { a: ain(L(7) + .3, L(8)), dot: '#e8463c', leader: [x, y - 60] }); }
     { const [x, y] = P(5, 2.0, -.5); pill(x, y - 210, 'arus lambat', { a: ain(L(7) + 1.1, L(8)), dot: '#ffd23f', leader: [x, y - 60] }); }
     { const [x, y] = P(10, mudTop(10) + .1, -.5); pill(x, y + 120, 'lumpur mengendap', { a: ain(L(7) + 2.0, L(8)), dot: '#b49468', leader: [x, y] }); }
-    { const [x, y] = P(11, WS + .2, -4.5); pill(x - 120, y - 120, 'ombak teredam', { a: ain(L(7) + 2.8, L(8)), dot: '#5fb0ae', leader: [x, y] }); }
+    { const [x, y] = P(11, WS + .2, -4.5); pill(x + 40, y + 250, 'ombak teredam', { a: ain(L(7) + 2.8, L(8)), dot: '#5fb0ae', leader: [x, y] }); }
   }
   if (sh === 'S8') {
     const P = (x, y, z) => proj(V(X0 + x, y, z));
