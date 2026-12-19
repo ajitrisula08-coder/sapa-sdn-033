@@ -530,7 +530,7 @@ function hud(t, C) {
   { g.save(); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 14; g.shadowOffsetY = 3;
     g.font = '800 60px Overpass'; g.fillStyle = '#fff'; g.fillText('Kok bisa ulang tahun kota', 56, 266);
     g.fillText('= hari mengebor ', 56, 334); const w = g.measureText('= hari mengebor ').width; g.fillStyle = '#ffd23f'; g.fillText('minyak?', 56 + w, 334); g.restore(); }
-  if (sh === 'S0') calendar(190, 420, '10', 'FEBRUARI', 'HARI JADI KOTA', ain(.4, L(1)));
+  if (sh === 'S0') calendar(190, 420, '10', 'FEBRUARI', 'HARI JADI KOTA', 1 - seg(t, L(1) - .25, L(1)));
   if (sh === 'S1') card(410, ['Balikpapan', 'Kalimantan Timur'], null, ain(L(1) + .3, L(2)), { accent: '#2f8a5a', fs: 56 });
   if (sh === 'S2') { card(410, ['DULU', 'kampung nelayan di tepi teluk'], null, ain(L(2) + .3, L(3)), { accent: '#c98a3a', fs: 56 }); const [x, y] = proj(VIL0.clone().add(V(0, 5, 0))); pill(x, y - 170, 'rumah panggung nelayan', { a: ain(L(2) + 1.2, L(3)), dot: '#9a7a52', leader: [x, y + 20] }); }
   if (sh === 'S3') { const [x, y] = proj(MENTEN.g.position.clone().add(V(0, 2.1, 0))); pill(x, y - 120, 'J.H. Menten', { a: ain(L(3) + .8, L(4)), dot: '#efe9da', leader: [x, y], src: 'insinyur tambang Belanda · ilustrasi', fs: 40 }); }
