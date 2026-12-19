@@ -40,3 +40,44 @@ Jadi, kota ini lahir dari satu sumur. Menurut kamu, Balikpapan tanpa minyak baka
 - Wikipedia English, "Balikpapan"
 - Antara Kaltim, "Cerita sumur-sumur minyak tua Sangasanga" (Novi Abdi, 2011)
 - detikFinance, "RDMP Balikpapan, Sejarah Sumur Mathilda" (dicek lewat ringkasan pencarian)
+
+---
+Status: **naskah disetujui, narasi masuk (91 detik), render final.**
+
+## Panduan upload
+
+**Judul:** Kok Bisa Ulang Tahun Kota Ini = Hari Mengebor Minyak? 🛢️ #shorts
+
+**Deskripsi:**
+```
+Kok bisa ulang tahun sebuah kota jatuh di hari mengebor minyak? 🛢️
+
+Dulu, Balikpapan hanyalah kampung nelayan kecil di tepi teluk. Lalu J.H. Menten, insinyur tambang Belanda, datang mencari minyak. Tanggal 10 Februari 1897, sumur pertama mulai dibor: sumur Mathilda. Tanggal itulah yang kemudian ditetapkan sebagai hari jadi Kota Balikpapan.
+
+📌 Fakta singkat:
+• Menurut cerita, Mathilda adalah nama anak Menten
+• Minyak terbentuk dari sisa tumbuhan dan makhluk kecil yang terkubur jutaan tahun, lalu terperangkap di batuan berpori
+• 1907: perusahaan minyak BPM berkantor di Balikpapan; jalan, dermaga, kantor, dan rumah pegawai dibangun
+• Pendatang dari Banjar, Bugis, dan Jawa ikut membangun kota
+• Kilang hancur saat Perang Dunia II, dibangun kembali, dan diambil alih Pertamina tahun 1965
+• 2018: tumpahan minyak merusak terumbu karang Teluk Balikpapan
+
+Visual: animasi miniatur 3D, bukan gambar bangunan atau tokoh asli.
+
+Menurut kamu, Balikpapan tanpa minyak bakal seperti apa? Tulis di komentar! 👇
+
+📚 Sumber:
+- Wikipedia Indonesia, "Kota Balikpapan"
+- Wikipedia English, "Balikpapan"
+- Antara Kaltim, "Cerita sumur-sumur minyak tua Sangasanga" (2011)
+- detikFinance, "RDMP Balikpapan, Sejarah Sumur Mathilda"
+
+🔔 Subscribe biar nggak ketinggalan fakta unik Kalimantan:
+https://www.youtube.com/@kokbisakaltim?sub_confirmation=1
+
+#shorts #kokbisa #balikpapan #sumurmathilda #sejarahbalikpapan #minyakbumi #kalimantantimur #kaltim #sejarahindonesia #faktaunik
+```
+
+**Hashtag:** #shorts #kokbisa #balikpapan #sumurmathilda #sejarahbalikpapan #minyakbumi #kalimantantimur #kaltim #sejarahindonesia #faktaunik
+
+**Sampul:** frame pertama (kota + kalender "10 Februari").
