@@ -1,4 +1,4 @@
-# Kok Bisa? #18 – Danau Labuan Cermin (draf, menunggu persetujuan)
+# Kok Bisa? #18 – Danau Labuan Cermin (selesai)
 
 Target ±45 detik (±115 kata). Gaya 3D miniatur (mesin mangrove/Mathilda).
 
@@ -50,3 +50,44 @@ Sengaja dibuang: luas danau (sumber bertentangan: 1,36 ha vs 51 ha), ikan tawar 
 - Good News From Indonesia (2025), "Terpesona Menatap Danau Labuan Cermin Kaltim"
 - Antara Kaltim (2012), "Bupati Makmur berharap Labuan Cermin dapat penghargaan"
 - Wikipedia English, "Halocline" dan "Meromictic lake"
+
+## Panduan upload
+
+**Judul:** Kok Bisa Danau Ini Airnya Dua Rasa? 💧 #shorts
+
+**Deskripsi:**
+```
+Kok bisa satu danau airnya dua rasa? 💧
+
+Di Danau Labuan Cermin, Biduk-Biduk, Berau, air di permukaan terasa tawar. Tapi kalau menyelam sekitar tiga meter, airnya jadi asin!
+
+📌 Fakta singkat:
+• Airnya bening seperti cermin, sampai perahu terlihat melayang
+• Air tawar datang dari mata air pegunungan kapur di sekitarnya
+• Air asin masuk dari laut saat air pasang
+• Keduanya tidak tercampur karena air asin lebih berat, jadi tetap di bawah
+• Batas samar di antara keduanya disebut haloklin
+• Danau ini dikelola dan dijaga warga setempat
+
+🧪 Coba di rumah: isi gelas dengan air garam + pewarna, lalu tuang air tawar pelan-pelan lewat sendok. Lihat garis samarnya!
+
+Visual: animasi miniatur 3D, bukan gambaran persis danau aslinya. Kedalaman di penampang dibesarkan supaya lapisannya terlihat.
+
+Berani coba eksperimennya? Tulis hasilnya di komentar! 👇
+
+📚 Sumber:
+- Wikipedia Indonesia, "Danau Labuan Cermin"
+- Mongabay Indonesia (2016), "Biduk-Biduk dan Sensasi Danau Dua Rasa"
+- Good News From Indonesia (2025), "Terpesona Menatap Danau Labuan Cermin Kaltim"
+- Antara Kaltim (2012)
+- Wikipedia English, "Halocline" & "Meromictic lake"
+
+🔔 Subscribe biar nggak ketinggalan fakta unik Kalimantan:
+https://www.youtube.com/@kokbisakaltim?sub_confirmation=1
+
+#shorts #kokbisa #labuancermin #danauduarasa #berau #bidukbiduk #kalimantantimur #kaltim #sainsseru #faktaunik
+```
+
+**Hashtag:** #shorts #kokbisa #labuancermin #danauduarasa #berau #bidukbiduk #kalimantantimur #kaltim #sainsseru #faktaunik
+
+**Sampul:** frame pertama (perahu melayang + tulisan "TAWAR di atas").
